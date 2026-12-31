@@ -351,7 +351,7 @@
   }
 
   /* ---------- التخزين ---------- */
-  var LS_KEY = "masar_center_demo_v1";
+  var LS_KEY = "masar_center_demo_v2";
   function demoLoad() {
     var raw = null;
     try { raw = localStorage.getItem(LS_KEY); } catch (e) { raw = null; }

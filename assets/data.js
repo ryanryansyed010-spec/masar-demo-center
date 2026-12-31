@@ -52,7 +52,7 @@ window.MASAR_SEED = (function () {
     { name: "إنجليزي — تالتة إعدادي", subject: "إنجليزي", teacher: "أ. سارة فتحي", room: "قاعة 2", days: ["الأحد", "الخميس"], from: "17:00", to: "18:30", capacity: 22, level: "تالتة إعدادي", size: 12 },
     { name: "عربي — تانية ثانوي", subject: "عربي", teacher: "أ. نهى مصطفى", room: "قاعة 3", days: ["الاثنين", "الخميس"], from: "18:00", to: "19:30", capacity: 20, level: "تانية ثانوي", size: 12 },
     { name: "علوم — تالتة إعدادي", subject: "علوم", teacher: "أ. طارق عبد العال", room: "قاعة 4", days: ["الثلاثاء", "الخميس"], from: "16:00", to: "17:30", capacity: 20, level: "تالتة إعدادي", size: 12 },
-    /* تعارض مقصود في قاعة 1 يوم السبت: 15:00–16:30 مع 16:00–17:30 */
+    /* تعارض مقصود في قاعة 1 يوم النهاردة: 15:00–16:30 مع 16:00–17:30 */
     { name: "دراسات — أولى إعدادي", subject: "دراسات", teacher: "أ. إيمان رشاد", room: "قاعة 1", days: ["الأربعاء", "السبت"], from: "15:00", to: "16:30", capacity: 18, level: "أولى إعدادي", size: 12 }
   ];
 
@@ -66,6 +66,18 @@ window.MASAR_SEED = (function () {
 
   function build() {
     var t = today();
+
+    /* الديمو بيتزحزح مع اليوم اللي بيتفتح فيه:
+       بنلفّ أيام الأسبوع كلها بنفس المقدار، فأول مجموعة للمدرس (اللي عليها الديمو)
+       بتلتقي النهاردة دايمًا. اللفّ بيحافظ على علاقات القاعات والمواعيد زي ما هي،
+       فالتعارض المقصود بيفضل واحد بس، والحضور القديم بيتوزّع على أيام حقيقية. */
+    var weekShift = DAYS.indexOf(arDay(t));
+    if (weekShift) {
+      GROUPS.forEach(function (g) {
+        g.days = g.days.map(function (d) { return DAYS[(DAYS.indexOf(d) + weekShift) % 7]; });
+      });
+    }
+
     var students = [], attendance = [], money = [], exams = [], schedule = [], parents = [], contacts = [];
     var si = 0;
 
