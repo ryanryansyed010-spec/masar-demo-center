@@ -524,7 +524,7 @@
 
   /* ---------- تصدير ---------- */
   window.APP = {
-    CFG: CFG, CUR: CUR, SCHEMA: SCHEMA, TABLES: TABLES, S: S, PERMS: PERMS,
+    CFG: CFG, CUR: CUR, SCHEMA: SCHEMA, TABLES: TABLES, S: S, PERMS: PERMS, LS_KEY: LS_KEY,
     DAYS: DAYS, GRADES: GRADES, SUBJECTS: SUBJECTS, PLANS: PLANS, ATT_STATUS: ATT_STATUS,
     MONEY_KINDS: MONEY_KINDS, CONTACT_TYPES: CONTACT_TYPES, ROOMS: ROOMS, MONTH_AR: MONTH_AR,
     $: $, $$: $$, lat: lat, esc: esc, ltr: ltr, num: num, n: n, money: money, pct: pct,

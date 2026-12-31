@@ -494,6 +494,16 @@
       if (!$("#app").hidden) { renderScreen(S.screen); }
       A.toast("رجعت البيانات التجريبية");
     });
+    /* أي تعديل من باب الطالب أو باب المدرس في تاب تاني بيظهر هنا على طول */
+    window.addEventListener("storage", function (e) {
+      if (!S.demo || !e || e.key !== A.LS_KEY) { return; }
+      if ($("#app").hidden) { return; }
+      A.loadAll().then(function () {
+        renderScreen(S.screen);
+        A.toast("البيانات اتحدّثت من باب تاني");
+      }).catch(function () { /* ignore */ });
+    });
+
     window.addEventListener("hashchange", function () {
       var h = A.lat(location.hash || "").replace("#", "");
       if (h === S.screen) { return; }

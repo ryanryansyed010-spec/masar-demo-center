@@ -563,3 +563,23 @@ select.inp,input.inp{
   .chart6{height:150px; gap:6px}
   .chart6 .bars i{width:9px}
 }
+
+/* ============ بابين منفصلين: الطالب والمدرس ============ */
+.gate-portals{display:grid; gap:10px; margin-top:18px}
+.gp{
+  display:flex; align-items:center; gap:11px; background:var(--card);
+  border:1px solid var(--line); border-radius:14px; padding:12px 13px;
+  box-shadow:var(--shadow); transition:border-color .12s, transform .12s;
+}
+.gp:hover{border-color:#d9cebd; transform:translateY(-1px)}
+.gp-ico{
+  width:38px; height:38px; border-radius:11px; flex:0 0 auto;
+  display:grid; place-items:center; font-weight:800; font-size:15px;
+}
+.gp-st .gp-ico{background:var(--accent-soft); color:var(--accent-deep)}
+.gp-te .gp-ico{background:var(--violet-soft); color:var(--violet)}
+.gp-t{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.4}
+.gp-t b{font-size:13px; font-weight:800}
+.gp-t small{font-size:11px; color:var(--muted)}
+.gp-go{flex:0 0 auto; color:var(--muted); font-size:19px; font-weight:800; line-height:1}
+@media (min-width:700px){ .gate-portals{grid-template-columns:1fr 1fr; gap:12px} }
