@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fbf7f1">
 <meta name="description" content="نظام إدارة سنتر تعليمي: طلاب، مدرسون، مجموعات، حضور، حسابات واشتراكات، امتحانات، جدول وقاعات، أولياء أمور، تقارير وصلاحيات. نسخة تجريبية ببيانات وهمية للعرض.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c0552b'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%D9%85%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=1">
+<link rel="stylesheet" href="assets/styles.css?v=2">
 </head>
 <body>
 
@@ -71,6 +71,19 @@
         <button class="btn door-btn" type="button" id="btnTeacher">دخول المدرس</button>
         <div class="err" id="errTeacher"></div>
       </section>
+    </div>
+
+    <div class="gate-portals">
+      <a class="gp gp-st" href="portal/student.html">
+        <span class="gp-ico">ط</span>
+        <span class="gp-t"><b>باب الطالب</b><small>دخول بكود الطالب: حصصه، حضوره، درجاته، والمتبقي عليه.</small></span>
+        <span class="gp-go">‹</span>
+      </a>
+      <a class="gp gp-te" href="portal/teacher.html">
+        <span class="gp-ico">د</span>
+        <span class="gp-t"><b>باب المدرس</b><small>دخول بكود المدرس: مجموعاته وجدوله، ويسجل الحضور والدرجات.</small></span>
+        <span class="gp-go">‹</span>
+      </a>
     </div>
 
     <p class="gate-foot" id="gateNote"></p>
@@ -145,10 +158,10 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="assets/config.js?v=1"></script>
-<script src="assets/app.js?v=1"></script>
+<script src="assets/app.js?v=2"></script>
 <script src="assets/data.js?v=1"></script>
 <script src="assets/screens.js?v=1"></script>
 <script src="assets/screens2.js?v=1"></script>
-<script src="assets/boot.js?v=1"></script>
+<script src="assets/boot.js?v=2"></script>
 </body>
 </html>
