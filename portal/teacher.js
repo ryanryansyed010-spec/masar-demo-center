@@ -131,21 +131,27 @@
       '<div class="tile"><small>حصص الأسبوع</small><b>' + n(weekSlots.length) + "</b><span>حصة</span></div>" +
       "</div>";
 
-    html += '<div class="p-sec"><div class="p-sec-t"><h2>حصص النهاردة</h2><span>' + esc(P.dayName(P.todayISO())) + " " + esc(P.fmtDate(P.todayISO())) + "</span></div>" +
-      '<div class="card">' + (today.length ? today.map(function (s) { return sessionRow(s, true); }).join("")
-        : P.empty("مفيش حصص النهاردة", "شوف جدول الأسبوع من تاب «الجدول»")) + "</div></div>";
-
     var next = null;
     gs.forEach(function (g) {
       var list = P.nextSessions(g.name, 1);
       if (list.length && (!next || list[0].date < next.date)) { next = list[0]; }
     });
-    if (next) {
-      html += '<div class="p-sec"><div class="p-sec-t"><h2>أقرب حصة جاية</h2><span>' + esc(P.when(next.date)) + "</span></div>" +
-        '<div class="card"><div class="prow"><div class="dbox"><b>' + esc(P.fromISO(next.date) ? P.fromISO(next.date).getDate() : "") + "</b><small>" +
+
+    if (today.length) {
+      html += '<div class="p-sec"><div class="p-sec-t"><h2>حصص النهاردة</h2><span>' + esc(P.dayName(P.todayISO())) + " " + esc(P.fmtDate(P.todayISO())) + "</span></div>" +
+        '<div class="card">' + today.map(function (s) { return sessionRow(s, true); }).join("") + "</div></div>";
+    } else if (next) {
+      /* يوم مفيهوش حصص: بنعرض أقرب حصة بدل كارت فاضي */
+      html += '<div class="p-sec"><div class="p-sec-t"><h2>حصص النهاردة</h2><span>مفيش</span></div>' +
+        '<div class="card"><div class="prow-s" style="padding:0 0 9px">مفيش حصص النهاردة — دي أقرب حصة:</div>' +
+        '<div class="prow"><div class="dbox"><b>' + esc(P.fromISO(next.date) ? P.fromISO(next.date).getDate() : "") + "</b><small>" +
         esc(P.monthLabel(P.monthKey(next.date)).split(" ")[0]) + "</small></div>" +
-        '<div class="prow-main"><div class="prow-t">' + esc(next.group) + "</div>" +
-        '<div class="prow-s">' + esc(next.day) + " · " + '<span class="ltr">' + esc(next.from) + " - " + esc(next.to) + "</span> · " + esc(next.room) + "</div></div></div></div></div>";
+        '<div class="prow-main"><div class="prow-t">' + esc(next.group) + " · " + esc(P.when(next.date)) + "</div>" +
+        '<div class="prow-s">' + esc(next.day) + " · " + '<span class="ltr">' + esc(next.from) + " - " + esc(next.to) + "</span> · " + esc(next.room) + "</div></div>" +
+        '<div class="prow-end"><button class="btn btn-primary btn-sm" type="button" data-act="attFor" data-group="' + esc(next.group) + '">الحضور</button></div></div></div></div>';
+    } else {
+      html += '<div class="p-sec"><div class="p-sec-t"><h2>حصص النهاردة</h2><span>مفيش</span></div>' +
+        '<div class="card">' + P.empty("مفيش حصص مجدولة", "الإدارة هي اللي بتحدد مواعيد المجموعات") + "</div></div>";
     }
 
     html += '<div class="p-sec"><div class="card" style="background:var(--acc-soft);border-color:transparent">' +
